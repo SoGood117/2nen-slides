@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1月課題考査対策（英単語）</title>
+<style>
+:root{
+  --bg:#1f2a37; --paper:#fffdf8; --ink:#1f2937; --sub:#6b7280;
+  --accent:#2563eb; --accent2:#dc2626; --ok:#047857; --soft:#eef4ff; --line:#e5e7eb; --hl:#fff3b0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);border-radius:14px;padding:48px 64px 56px;
+  display:none;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.slide.active{display:flex}
+.tag{display:inline-block;font-size:18px;font-weight:700;color:#fff;background:var(--accent);padding:4px 14px;border-radius:999px;margin-bottom:10px;align-self:flex-start}
+.tag.g{background:var(--ok)}
+h1{font-size:56px;line-height:1.25}
+h2{font-size:38px;margin-bottom:6px}
+.lead{font-size:22px;color:var(--sub);margin-bottom:22px}
+.qs{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.q{font-size:25px;line-height:1.4;padding:7px 16px;border-left:6px solid var(--line);cursor:pointer;border-radius:6px;transition:background .2s}
+.q:hover{background:#f7f7f7}
+.q .ja{font-size:18px;color:var(--sub);margin-left:12px}
+.q .no{font-weight:700;color:var(--accent);margin-right:8px}
+.ans{display:none;margin-top:2px;font-size:25px}
+.ans b{color:var(--accent2)}
+.ans .why{font-size:18px;color:var(--ok);margin-left:14px}
+.q.open{border-left-color:var(--accent2);background:#fff7f7}
+.q.open .ans{display:block}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);text-align:center}
+.q.open .blank{color:var(--accent2);font-weight:700;border-bottom-color:var(--accent2)}
+.q .blank .fill{visibility:hidden}
+.q.open .blank .fill{visibility:visible}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{border:2px solid var(--line);padding:10px 14px;text-align:left}
+th{background:var(--soft);color:var(--accent)}
+.box{background:var(--soft);border-radius:12px;padding:18px 24px;font-size:24px;line-height:1.65;margin-bottom:14px}
+.box.red{background:#fff1f1}
+.mk{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:700}
+.arrow{color:var(--accent2);font-weight:700}
+.cols{display:flex;gap:24px}
+.cols>div{flex:1}
+.wgrid{display:flex;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:flex-start;gap:12px 18px}
+.wgrid .q{flex:0 1 300px;min-width:260px}
+.title-slide{justify-content:center;align-items:flex-start;background:linear-gradient(135deg,#fffdf8 60%,#e0ecff)}
+.title-slide .menu{margin-top:26px;font-size:23px;line-height:1.8;color:var(--sub)}
+.foot{position:absolute;bottom:18px;right:28px;font-size:16px;color:var(--sub)}
+.hint{position:absolute;bottom:18px;left:64px;font-size:16px;color:#9ca3af}
+#nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+#nav button{font-size:15px;padding:8px 14px;border:none;border-radius:8px;background:rgba(255,255,255,.88);color:#111;cursor:pointer}
+#nav button:hover{background:#fff}
+.star{display:inline-block;font-size:18px;font-weight:700;color:#b45309;background:#fef3c7;padding:4px 12px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.w2 .q{flex:0 1 545px;min-width:520px}
+.w2{gap:8px 22px}
+.w5 .q{flex:0 1 212px;min-width:200px}
+.w5 .q .why{display:block;margin-left:0}
+.choices{font-size:20px;line-height:1.5;columns:3;background:var(--soft);border-radius:10px;padding:10px 20px;margin-bottom:8px}
+.q u{text-decoration-thickness:3px;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide title-slide">
+  <span class="tag">2年 英語　冬休み課題</span>
+  <h1>1月課題考査 対策<br>英単語 01〜12</h1>
+  <div class="menu" style="columns:2;font-size:21px;line-height:1.6;margin-top:18px">
+    01　英単語の意味を日本語で　★<br>
+    02　カタカナ語を英語で　★<br>
+    03　発音が同じなら○、違うなら×<br>
+    04　日本語を英語で　★<br>
+    05　A：B ＝ C：D<br>
+    06　国際組織の略称　★<br>
+    07　アクセントのある音節　★<br>
+    08　あてはまる英単語　★<br>
+    09　説明にあたる英単語　★<br>
+    10　下線部の発音が同じもの<br>
+    11　同じ関係になる2語を選ぶ<br>
+    12　（　）内の指示で書きかえ　★
+  </div>
+  <div class="box" style="margin-top:14px;font-size:21px;padding:10px 18px"><b style="color:#b45309">★ はテストに出る！</b>　★の問題は特にしっかり覚えよう</div>
+  <div class="hint">→ / スペース で進む　問題をタップで答え表示</div>
+</section>
+<section class="slide">
+  <div><span class="tag">01</span><span class="star">★ テストに出る</span></div>
+  <h2>英単語の意味を日本語で</h2>
+  <p class="lead" style="margin-bottom:10px">品詞にも注意！（〜な＝形容詞、〜する＝動詞）</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>difference<div class="ans">→ <b>違い</b><span class="why">名詞（differ＋ence）</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>judgment<div class="ans">→ <b>裁判、判決、判断</b><span class="why">名詞（judge＋ment）</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>honest<div class="ans">→ <b>正直な</b><span class="why">形容詞／h は読まない</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>expression<div class="ans">→ <b>表現</b><span class="why">名詞（express＋ion）</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>importance<div class="ans">→ <b>重要性</b><span class="why">名詞（important の名詞形）</span></div></div>
+    <div class="q" style=""><span class="no">(6)</span>temple<div class="ans">→ <b>寺院、寺</b></div></div>
+    <div class="q" style=""><span class="no">(7)</span>attend<div class="ans">→ <b>出席する</b><span class="why">動詞</span></div></div>
+    <div class="q" style=""><span class="no">(8)</span>empty<div class="ans">→ <b>空の</b><span class="why">形容詞</span></div></div>
+    <div class="q" style=""><span class="no">(9)</span>society<div class="ans">→ <b>社会</b></div></div>
+    <div class="q" style=""><span class="no">(10)</span>environment<div class="ans">→ <b>環境</b><span class="why">つづり注意：enviro<b>n</b>ment</span></div></div>
+  </div>
+  <div class="foot">2</div>
+</section>
+<section class="slide">
+  <div><span class="tag">02</span><span class="star">★ テストに出る</span></div>
+  <h2>カタカナ語を英語で</h2>
+  <p class="lead" style="margin-bottom:10px">つづりの難しいものに注意</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>エリア<div class="ans">→ <b>area</b></div></div>
+    <div class="q" style=""><span class="no">(2)</span>クリニック<div class="ans">→ <b>clinic</b></div></div>
+    <div class="q" style=""><span class="no">(3)</span>ボート<div class="ans">→ <b>boat</b><span class="why">oa</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>ギター<div class="ans">→ <b>guitar</b><span class="why">gu＋i</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>サーカス<div class="ans">→ <b>circus</b><span class="why">c で始まる</span></div></div>
+    <div class="q" style=""><span class="no">(6)</span>バージョン<div class="ans">→ <b>version</b><span class="why">v で始まる</span></div></div>
+    <div class="q" style=""><span class="no">(7)</span>ゴール<div class="ans">→ <b>goal</b><span class="why">oa</span></div></div>
+    <div class="q" style=""><span class="no">(8)</span>システム<div class="ans">→ <b>system</b><span class="why">y を使う</span></div></div>
+    <div class="q" style=""><span class="no">(9)</span>エネルギー<div class="ans">→ <b>energy</b><span class="why">読みは「エナジー」</span></div></div>
+    <div class="q" style=""><span class="no">(10)</span>テクノロジー<div class="ans">→ <b>technology</b><span class="why">ch で「ク」</span></div></div>
+  </div>
+  <div class="foot">3</div>
+</section>
+<section class="slide">
+  <div><span class="tag">03</span></div>
+  <h2>発音が同じなら○、違うなら×</h2>
+  <p class="lead" style="margin-bottom:10px">大げさに発音して確かめよう</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>owl ／ all<div class="ans">→ <b>×</b><span class="why">owl [au] ≠ all [ɔː]</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>week ／ weak<div class="ans">→ <b>○</b><span class="why">[wiːk]</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>still ／ steal<div class="ans">→ <b>×</b><span class="why">[i] ≠ [iː]</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>write ／ right<div class="ans">→ <b>○</b><span class="why">[rait]</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>quite ／ quiet<div class="ans">→ <b>×</b><span class="why">[kwait] ≠ [kwaiət]</span></div></div>
+    <div class="q" style=""><span class="no">(6)</span>hurt ／ heart<div class="ans">→ <b>×</b><span class="why">[əːr] ≠ [ɑːr]</span></div></div>
+    <div class="q" style=""><span class="no">(7)</span>raise ／ rise<div class="ans">→ <b>×</b><span class="why">[ei] ≠ [ai]</span></div></div>
+    <div class="q" style=""><span class="no">(8)</span>way ／ weigh<div class="ans">→ <b>○</b><span class="why">[wei]</span></div></div>
+    <div class="q" style=""><span class="no">(9)</span>ate ／ eight<div class="ans">→ <b>○</b><span class="why">[eit]</span></div></div>
+    <div class="q" style=""><span class="no">(10)</span>thick ／ sick<div class="ans">→ <b>×</b><span class="why">[θ] ≠ [s]</span></div></div>
+  </div>
+  <div class="foot">4</div>
+</section>
+<section class="slide">
+  <div><span class="tag">04</span><span class="star">★ テストに出る</span></div>
+  <h2>日本語を英語で</h2>
+  <p class="lead" style="margin-bottom:10px">曜日・月は大文字で始める</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>2月<div class="ans">→ <b>February</b><span class="why">Feb<b>r</b>uary の r を忘れずに</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>シンガポール<div class="ans">→ <b>Singapore</b></div></div>
+    <div class="q" style=""><span class="no">(3)</span>夕方<div class="ans">→ <b>evening</b></div></div>
+    <div class="q" style=""><span class="no">(4)</span>木曜日<div class="ans">→ <b>Thursday</b><span class="why">大文字</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>分析する<div class="ans">→ <b>analyze</b></div></div>
+    <div class="q" style=""><span class="no">(6)</span>迷惑メール<div class="ans">→ <b>spam</b></div></div>
+    <div class="q" style=""><span class="no">(7)</span>税<div class="ans">→ <b>tax(es)</b></div></div>
+    <div class="q" style=""><span class="no">(8)</span>4番目<div class="ans">→ <b>fourth</b><span class="why">four＋th（forth ではない）</span></div></div>
+    <div class="q" style=""><span class="no">(9)</span>東<div class="ans">→ <b>east</b></div></div>
+    <div class="q" style=""><span class="no">(10)</span>理由<div class="ans">→ <b>reason</b></div></div>
+  </div>
+  <div class="foot">5</div>
+</section>
+<section class="slide">
+  <div><span class="tag">05</span></div>
+  <h2>A：B ＝ C：D</h2>
+  <p class="lead" style="margin-bottom:10px">A と B の関係を先に見抜こう</p>
+  
+  <div class="qs " style="gap:8px">
+    <div class="q" style=""><span class="no">(1)</span>export : import ＝ domestic : (　)<div class="ans">→ <b>foreign</b><span class="why">反意語（国内の⇔外国の）</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>shoe : shoes ＝ foot : (　)<div class="ans">→ <b>feet</b><span class="why">不規則な複数形</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>one : two ＝ once : (　)<div class="ans">→ <b>twice</b><span class="why">回数（1回⇔2回）</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>grams : kilograms ＝ minutes : (　)<div class="ans">→ <b>hours</b><span class="why">より大きい単位</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>Japan : yen ＝ America : (　)<div class="ans">→ <b>dollar(s)</b><span class="why">通貨</span></div></div>
+  </div>
+  <div class="foot">6</div>
+</section>
+<section class="slide">
+  <div><span class="tag">06</span><span class="star">★ テストに出る</span></div>
+  <h2>国際組織の略称</h2>
+  <p class="lead" style="margin-bottom:10px">頭文字で覚える：I＝international・L＝labor・H＝health</p>
+  <div class="choices">ア 国連教育科学文化機関<br>イ アジア太平洋経済協力会議<br>ウ 北大西洋条約機構<br>エ 世界保健機関<br>オ 国際通貨基金<br>カ 世界貿易機関<br>キ 国際労働機関<br>ク 東南アジア諸国連合<br>ケ 石油輸出国機構<br>コ 国際原子力機関</div>
+  <div class="qs wgrid w5" style="">
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(1)</span>APEC<div class="ans">→ <b>イ</b><span class="why">アジア太平洋経済協力会議</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(2)</span>OPEC<div class="ans">→ <b>ケ</b><span class="why">石油輸出国機構</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(3)</span>ASEAN<div class="ans">→ <b>ク</b><span class="why">東南アジア諸国連合</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(4)</span>WTO<div class="ans">→ <b>カ</b><span class="why">世界貿易機関（Trade）</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(5)</span>ILO<div class="ans">→ <b>キ</b><span class="why">国際労働機関（Labor）</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(6)</span>WHO<div class="ans">→ <b>エ</b><span class="why">世界保健機関（Health）</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(7)</span>IAEA<div class="ans">→ <b>コ</b><span class="why">国際原子力機関（Atomic Energy）</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(8)</span>IMF<div class="ans">→ <b>オ</b><span class="why">国際通貨基金（Monetary Fund）</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(9)</span>UNESCO<div class="ans">→ <b>ア</b><span class="why">国連教育科学文化機関</span></div></div>
+    <div class="q" style="font-size:21px;padding:5px 12px"><span class="no">(10)</span>NATO<div class="ans">→ <b>ウ</b><span class="why">北大西洋条約機構</span></div></div>
+  </div>
+  <div class="foot">7</div>
+</section>
+<section class="slide">
+  <div><span class="tag">07</span><span class="star">★ テストに出る</span></div>
+  <h2>アクセントのある音節</h2>
+  <p class="lead" style="margin-bottom:10px">アイウエは音節の順番</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>in-vent（ア イ）<div class="ans">→ <b>イ</b><span class="why">in-<b>VENT</b>　〜を発明する</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>e-qual（ア イ）<div class="ans">→ <b>ア</b><span class="why"><b>E</b>-qual　平等な</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>Aus-tral-ia（ア イ ウ）<div class="ans">→ <b>イ</b><span class="why">Aus-<b>TRAL</b>-ia</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>cal-en-dar（ア イ ウ）<div class="ans">→ <b>ア</b><span class="why"><b>CAL</b>-en-dar</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>sci-en-tif-ic（ア イ ウ エ）<div class="ans">→ <b>ウ</b><span class="why">sci-en-<b>TIF</b>-ic　科学の</span></div></div>
+    <div class="q" style=""><span class="no">(6)</span>as-tro-naut（ア イ ウ）<div class="ans">→ <b>ア</b><span class="why"><b>AS</b>-tro-naut　宇宙飛行士</span></div></div>
+    <div class="q" style=""><span class="no">(7)</span>tra-di-tion（ア イ ウ）<div class="ans">→ <b>イ</b><span class="why">tra-<b>DI</b>-tion　伝統</span></div></div>
+    <div class="q" style=""><span class="no">(8)</span>gen-u-ine（ア イ ウ）<div class="ans">→ <b>ア</b><span class="why"><b>GEN</b>-u-ine　本物の</span></div></div>
+    <div class="q" style=""><span class="no">(9)</span>or-i-gin（ア イ ウ）<div class="ans">→ <b>ア</b><span class="why"><b>OR</b>-i-gin　起源</span></div></div>
+    <div class="q" style=""><span class="no">(10)</span>in-dus-try（ア イ ウ）<div class="ans">→ <b>ア</b><span class="why"><b>IN</b>-dus-try　産業</span></div></div>
+  </div>
+  <div class="foot">8</div>
+</section>
+<section class="slide">
+  <div><span class="tag">08</span><span class="star">★ テストに出る</span></div>
+  <h2>あてはまる英単語</h2>
+  <p class="lead" style="margin-bottom:10px">変化形もしっかり</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>summer の前の季節<div class="ans">→ <b>spring</b></div></div>
+    <div class="q" style=""><span class="no">(2)</span>woman の複数形<div class="ans">→ <b>women</b><span class="why">a→e</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>September の次の月<div class="ans">→ <b>October</b></div></div>
+    <div class="q" style=""><span class="no">(4)</span>four の 10 倍の数<div class="ans">→ <b>forty</b><span class="why">u が消える！（fourty ✕）</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>thousand の 1,000 倍の数<div class="ans">→ <b>million</b></div></div>
+    <div class="q" style=""><span class="no">(6)</span>Friday の次の曜日<div class="ans">→ <b>Saturday</b></div></div>
+    <div class="q" style=""><span class="no">(7)</span>defense の形容詞形<div class="ans">→ <b>defensive（defensible）</b></div></div>
+    <div class="q" style=""><span class="no">(8)</span>strong の名詞形<div class="ans">→ <b>strength</b></div></div>
+    <div class="q" style=""><span class="no">(9)</span>bad の比較級<div class="ans">→ <b>worse</b><span class="why">bad – worse – worst</span></div></div>
+    <div class="q" style=""><span class="no">(10)</span>little の最上級<div class="ans">→ <b>least</b><span class="why">little – less – least</span></div></div>
+  </div>
+  <div class="foot">9</div>
+</section>
+<section class="slide">
+  <div><span class="tag">09</span><span class="star">★ テストに出る</span></div>
+  <h2>説明にあたる英単語</h2>
+  
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style="font-size:22px"><span class="no">(1)</span>the hottest season of the year<div class="ans">→ <b>summer</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(2)</span>your father's or mother's sister<div class="ans">→ <b>aunt</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(3)</span>the day on which one was born<div class="ans">→ <b>birthday</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(4)</span>the day which comes after Sunday<div class="ans">→ <b>Monday</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(5)</span>the language that people in Japan speak<div class="ans">→ <b>Japanese</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(6)</span>the month the school year begins in Japan<div class="ans">→ <b>April</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(7)</span>an animal which is called the king of beasts<div class="ans">→ <b>lion</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(8)</span>the color of snow<div class="ans">→ <b>white</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(9)</span>an animal which gives us milk<div class="ans">→ <b>cow</b></div></div>
+    <div class="q" style="font-size:22px"><span class="no">(10)</span>a place where books for reading are kept<div class="ans">→ <b>library</b></div></div>
+  </div>
+  <div class="foot">10</div>
+</section>
+<section class="slide">
+  <div><span class="tag">10</span></div>
+  <h2>下線部の発音が同じもの</h2>
+  
+  
+  <div class="qs " style="gap:8px">
+    <div class="q" style=""><span class="no">(1)</span><u>na</u>tion　[ア b<u>e</u>gan　イ h<u>a</u>bit　ウ beh<u>a</u>ve　エ c<u>a</u>ncer]<div class="ans">→ <b>ウ</b><span class="why">[ei]</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>smoo<u>th</u>　[ア <u>Th</u>ursday　イ wor<u>th</u>　ウ fif<u>th</u>　エ ra<u>th</u>er]<div class="ans">→ <b>エ</b><span class="why">[ð]（濁る th）</span></div></div>
+    <div class="q" style=""><span class="no">(3)</span>h<u>ea</u>vy　[ア <u>ea</u>ten　イ m<u>ea</u>nt　ウ b<u>ea</u>ch　エ d<u>ea</u>l]<div class="ans">→ <b>イ</b><span class="why">[e]</span></div></div>
+    <div class="q" style=""><span class="no">(4)</span>ent<u>i</u>re　[ア exc<u>i</u>ting　イ p<u>i</u>cture　ウ ch<u>i</u>ldren　エ k<u>i</u>ng]<div class="ans">→ <b>ア</b><span class="why">[ai]</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span><u>c</u>ontinent　[ア <u>c</u>entury　イ <u>c</u>ooperation　ウ <u>c</u>itizen　エ pri<u>c</u>e]<div class="ans">→ <b>イ</b><span class="why">[k]</span></div></div>
+  </div>
+  <div class="foot">11</div>
+</section>
+<section class="slide">
+  <div><span class="tag">11</span></div>
+  <h2>同じ関係になる2語を選ぶ</h2>
+  <p class="lead" style="margin-bottom:10px">左の2語の関係（似た意味？反対？変化形？）を考える</p>
+  
+  <div class="qs " style="gap:8px">
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(1)</span>far — distant　[ア money イ change ウ cash エ wallet]<div class="ans">→ <b>ア — ウ</b><span class="why">似た意味（順不同）</span></div></div>
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(2)</span>light — heavy　[ア early イ first ウ finish エ last]<div class="ans">→ <b>イ — エ</b><span class="why">反対の意味（順不同）</span></div></div>
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(3)</span>fast — fastest　[ア bad イ best ウ worse エ worst]<div class="ans">→ <b>ア — エ</b><span class="why">原級 — 最上級</span></div></div>
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(4)</span>fruit — apple　[ア Earth イ the moon ウ planet エ the sun]<div class="ans">→ <b>ウ — ア</b><span class="why">仲間の名前 — その一つ</span></div></div>
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(5)</span>beginning — end　[ア cause イ progress ウ result エ value]<div class="ans">→ <b>ア — ウ</b><span class="why">原因 → 結果</span></div></div>
+    <div class="q" style="font-size:21px;padding:4px 16px"><span class="no">(6)</span>day — night　[ア hot イ small ウ little エ cold]<div class="ans">→ <b>ア — エ</b><span class="why">反対の意味（順不同）</span></div></div>
+  </div>
+  <div class="foot">12</div>
+</section>
+<section class="slide">
+  <div><span class="tag">12</span><span class="star">★ テストに出る</span></div>
+  <h2>（　）内の指示で書きかえ</h2>
+  <p class="lead" style="margin-bottom:10px">不規則変化に注意</p>
+  
+  <div class="qs wgrid w2" style="">
+    <div class="q" style=""><span class="no">(1)</span>wake（過去分詞形）<div class="ans">→ <b>woken</b><span class="why">wake – woke – woken</span></div></div>
+    <div class="q" style=""><span class="no">(2)</span>they're（同音異綴り語）<div class="ans">→ <b>there ／ their</b></div></div>
+    <div class="q" style=""><span class="no">(3)</span>three（序数）<div class="ans">→ <b>third</b></div></div>
+    <div class="q" style=""><span class="no">(4)</span>tooth（複数形）<div class="ans">→ <b>teeth</b><span class="why">不規則な複数形</span></div></div>
+    <div class="q" style=""><span class="no">(5)</span>achieve（名詞形）<div class="ans">→ <b>achievement</b></div></div>
+    <div class="q" style=""><span class="no">(6)</span>eat（過去形）<div class="ans">→ <b>ate</b><span class="why">eat – ate – eaten</span></div></div>
+    <div class="q" style=""><span class="no">(7)</span>suggest（名詞形）<div class="ans">→ <b>suggestion</b></div></div>
+    <div class="q" style=""><span class="no">(8)</span>come（反意語）<div class="ans">→ <b>go</b></div></div>
+    <div class="q" style=""><span class="no">(9)</span>easy（副詞形）<div class="ans">→ <b>easily</b><span class="why">y → i ＋ ly</span></div></div>
+    <div class="q" style=""><span class="no">(10)</span>good（最上級）<div class="ans">→ <b>best</b><span class="why">good – better – best</span></div></div>
+  </div>
+  <div class="foot">13</div>
+</section>
+<section class="slide">
+  <span class="tag">まとめ</span>
+  <h2>テストに向けて</h2>
+  <div class="qs" style="gap:16px">
+    <div class="box"><b style="color:#b45309">★ テストに出る：</b>01 意味／02 カタカナ語／04 日本語→英語／06 国際組織／07 アクセント／08 あてはまる語／09 説明→英単語／12 書きかえ</div>
+    <div class="box">① つづりは<b>書いて</b>覚える（February・environment・forty・Thursday など）</div>
+    <div class="box red">② 不規則な変化は要注意：women・feet・teeth・worse・least・woken・ate・best</div>
+  </div>
+  <div class="foot">14</div>
+</section>
+</div>
+
+<div id="nav">
+  <button onclick="go(-1)">◀ 前</button>
+  <button onclick="revealAll()">答えを全部</button>
+  <button onclick="hideAll()">隠す</button>
+  <button onclick="fs()">全画面</button>
+  <button onclick="go(1)">次 ▶</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+function show(i){slides[cur].classList.remove('active');cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.add('active');}
+function go(d){show(cur+d);}
+function qs(){return [...slides[cur].querySelectorAll('.q')];}
+function step(){const h=qs().find(q=>!q.classList.contains('open'));if(h)h.classList.add('open');else go(1);}
+function revealAll(){qs().forEach(q=>q.classList.add('open'));}
+function hideAll(){qs().forEach(q=>q.classList.remove('open'));}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}}
+function revealNext(){const h=qs().find(q=>!q.classList.contains('open'));if(h){h.classList.add('open');return true;}return false;}
+document.getElementById('stage').addEventListener('click',()=>{revealNext();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();step();}
+  else if(e.key==='a')revealAll();
+  else if(e.key==='f')fs();
+});
+let sx=null;
+document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?1:-1);sx=null;});
+function fit(){const s=Math.min(innerWidth/1300,(innerHeight-50)/740);document.getElementById('stage').style.transform=`translate(-50%,-50%) translate(0,-18px) scale(${s})`;}
+addEventListener('resize',fit);fit();show(0);
+</script>
+</body>
+</html>
